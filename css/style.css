@@ -684,6 +684,28 @@ body.fit-screen .site-footer {
   margin-bottom: 1.75rem;
 }
 
+/* One quiet row with everyone he has worked for, above the entries.
+   Official files as single-colour silhouettes: the alpha channel is the
+   shape and --ink the colour, so they flip in the dark theme on their
+   own. --m evens out the optical size (a round seal needs more height
+   than a wordmark), --ar is each file's own proportion. */
+.cv-logos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.575rem 2.275rem;
+  margin-bottom: 3.25rem;
+}
+.cv-logo {
+  height: calc(1.125rem * var(--m));
+  aspect-ratio: var(--ar);
+  background-color: var(--ink);
+  opacity: 0.75;
+  -webkit-mask: var(--logo) left center / contain no-repeat;
+          mask: var(--logo) left center / contain no-repeat;
+}
+
 .cv-list { list-style: none; }
 
 .cv-item {
@@ -906,7 +928,9 @@ body.fit-screen .site-footer {
   /* .lang-switch is listed explicitly: it used to sit inside .nav and
      was hidden along with it, but its markup now lives in the footer
      (or, on this page, at the end of the CV itself). */
-  .nav, .lightbox, .cv-actions, .lang-switch { display: none !important; }
+  /* .cv-logos too: printers skip background colours, so the masked marks
+     would print as an empty gap. */
+  .nav, .lightbox, .cv-actions, .lang-switch, .cv-logos { display: none !important; }
   .cv-contact-email { display: block; margin-top: 0.25rem; }
 
   .cv-page { max-width: none; padding: 0; }
