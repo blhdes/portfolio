@@ -418,7 +418,7 @@ body.fit-screen .site-footer {
    shadow. No frame (the rendered phone is its own frame) and contain so
    the whole device + shadow shows without cropping. */
 .app-shot--device {
-  aspect-ratio: 560 / 1213;
+  aspect-ratio: 560 / 1134;
   object-fit: contain;
   border: none;
   border-radius: 0;
