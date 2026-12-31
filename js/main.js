@@ -13,9 +13,9 @@ if (moved[location.hash] && !document.querySelector(location.hash)) {
   location.replace(moved[location.hash]);
 }
 
-// Keep the footer's copyright year current
+// Keep the footer's copyright year current, never earlier than the one in the HTML
 const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+if (yearEl) yearEl.textContent = Math.max(new Date().getFullYear(), Number(yearEl.textContent));
 
 // ······ casual image protection ······
 // Block right-click "Save Image As" and drag-to-save on every <img> (delegated
